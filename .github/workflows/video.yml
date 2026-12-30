@@ -1,4 +1,4 @@
-# nimi-video v3. Made by Nimi. It makes one video, and only when Nimi starts it. There is no schedule.
+# nimi-video v4. Made by Nimi. It makes one video, and only when Nimi starts it. There is no schedule.
 name: video
 run-name: video ${{ inputs.job }}
 on:
@@ -7,12 +7,16 @@ on:
       job:
         description: The number of the video, made by Nimi
         required: true
+      machine:
+        description: Which computer
+        required: false
+        default: ubuntu-latest
 permissions:
   contents: write
   statuses: write
 jobs:
   video:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.machine }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
